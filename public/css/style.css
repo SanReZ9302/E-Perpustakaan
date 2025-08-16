@@ -1,0 +1,1438 @@
+/* CSS untuk Dashboard, Add Book, dan Add New User - Gabungan Lengkap */
+
+:root {
+  /* --- Warna Global --- */
+  --sidebar-bg-color: #176b87;
+  --main-content-bg: #f0f2f5;
+  --card-header-bg: #ffffff;
+  --card-border-color: rgba(0, 0, 0, 0.05);
+  --shadow-color: rgba(0, 0, 0, 0.075);
+  --sidebar-width: 300px;
+
+  /* --- Warna Sidebar --- */
+  --sidebar-brand-text-color: #ffffff;
+  --sidebar-brand-logo-bg: #ffffff;
+  --sidebar-heading-border: #3d6b7f;
+
+  --inactive-item-text: #b0cee1; /* Warna teks item menu non-aktif */
+  --inactive-item-hover-bg: rgba(0, 0, 0, 0.1);
+
+  --active-item-bg: #e8ebf0;
+  --active-item-text: #000000;
+  --active-item-border-left: #000000;
+  --active-item-border-radius: 15px;
+  --active-item-margin-right: 15px;
+
+  /* --- Warna Admin Area & Dropdown --- */
+  --admin-info-bg: #e8ebf0;
+  --admin-info-text: #000000;
+  --admin-info-muted-text: rgba(0, 0, 0, 0.6);
+  --admin-avatar-bg: #dde2eb;
+  --admin-dropdown-item-border: rgba(0, 0, 0, 0.05);
+  --admin-dropdown-item-hover-bg: rgba(0, 0, 0, 0.05);
+
+  /* --- Warna Dashboard Card & Aktivitas --- */
+  --dashboard-item-bg: #b4d4ff; /* Warna biru muda untuk card statistik & aktivitas terbaru */
+  --dashboard-card-title-color: #6c757d; /* Warna judul card (TOTAL BOOKS, TOTAL USERS, dll.) */
+  --dashboard-card-text-color: #343a40; /* Warna angka dan teks utama di card */
+  --dashboard-card-small-text-color: #6c757d; /* Warna teks kecil di bawah angka */
+
+  /* --- Warna Badge Aktivitas --- */
+  --badge-borrowed-bg: #6dc297; /* Hijau untuk 'Borrowed' */
+  --badge-returned-bg: #5d9cec; /* Biru untuk 'Returned' */
+  --badge-fine-issued-bg: #ec6c6c; /* Merah untuk 'Fine issued' */
+  --badge-new-user-bg: #906dc2; /* Purple for New User */
+  --badge-new-book-bg: #6dc2b4; /* Cyan for New Book */
+
+  /* --- Warna Titik Aktivitas --- */
+  --dot-borrowed-color: #27ae60; /* Hijau untuk titik pinjam */
+  --dot-returned-color: #2f80ed; /* Biru untuk titik dikembalikan */
+  --dot-fine-issued-color: #eb5757; /* Merah untuk titik denda */
+  --dot-new-user-color: #8e44ad; /* Purple for New User dot */
+  --dot-new-book-color: #1abc9c; /* Cyan for New Book dot */
+
+  --activity-detail-text-color: #212529; /* Warna teks detail aktivitas */
+  --activity-time-text-color: #6c757d; /* Warna teks waktu aktivitas */
+  --recent-activities-bg: #b4d4ff; /* Latar belakang card Recent Activities adalah light blue */
+
+  /* Dashboard Add Book specific variables */
+  --card-bg: #b4d4ff;
+  --text-color: #000000;
+  --label-color: #343a40;
+  --input-bg: #b4d4ff;
+  --input-border: #000000;
+  --placeholder-color: #6c757d;
+  --button-cancel-bg: #989899;
+  --button-cancel-text: #000000;
+  --button-save-bg: #86b6f6;
+  --button-save-text: #000000;
+  --border-radius: 8px;
+
+  /* New variable for upload area background */
+  --upload-area-bg: #b4d4ff;
+  --upload-area-border: #b0b0b0;
+  --upload-area-hover-bg: #dde2eb;
+
+  /* --- Warna khusus untuk Add User Page --- */
+  --form-bg-color: #b4d4ff; /* Background form sama dengan dashboard item */
+  --form-border-radius: 20px; /* Border radius untuk form container */
+  --input-bg-color: rgba(255, 255, 255, 0.9); /* Background input field */
+  --input-focus-border: #176b87; /* Border color saat input focus */
+  --button-primary-bg: #176b87; /* Background button primary */
+  --button-secondary-bg: #6c757d; /* Background button secondary */
+
+  /* ### PERUBAHAN 1: Menambahkan variabel font ### */
+  --font-ui: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-content: "Poppins", sans-serif;
+
+  /* Variabel tambahan dari CSS kedua */
+  --card-bg-color: #e0f4ff;
+  --content-text-color: #000000;
+  --content-muted-color: #6c757d;
+
+  /* Warna yang diambil langsung dari gambar untuk halaman Fines */
+  --fines-unpaid-bg: #ffadad; /* Latar belakang kartu 'Total Unpaid Fines'*/
+  --fines-unpaid-text: #ac0000; /* Warna teks untuk kartu 'Total Unpaid Fines'*/
+
+  --fines-paid-bg: #a6ffb9; /* Latar belakang kartu 'Total Fines Paid'*/
+  --fines-paid-text: #00a223; /* Warna teks untuk kartu 'Total Fines Paid'*/
+
+  --fines-active-users-bg: #937d00; /* Latar belakang kartu 'Users With Active Fines'*/
+  --fines-active-users-text: #fff1a1; /* Warna teks untuk kartu 'Users With Active Fines'*/
+
+  --fines-table-bg: #b4d4ff; /* Latar belakang kartu tabel Fines*/
+
+  --fines-badge-unpaid-bg: #ac0000; /* Warna badge 'UnPaid' (merah)*/
+  --fines-badge-paid-bg: #00a223; /* Warna badge 'Paid' (hijau)*/
+
+  --fines-btn-mark-paid-bg: #00d440; /* Warna tombol 'Mask as Paid'*/
+  --fines-btn-mark-paid-text: #ffffff; /**/
+  --fines-btn-mark-paid-hover-bg: #5cab82; /* Slightly darker green on hover */
+
+  --fines-btn-paid-disabled-bg: #ddebfd; /* Warna tombol 'Paid' yang disabled*/
+  --fines-btn-paid-disabled-border: #bbcede; /* Border for disabled 'Paid'*/
+  --fines-btn-paid-disabled-text: #000000; /* Teks untuk tombol 'Paid' yang disabled*/
+
+  --fines-table-header-bg: #86b6f6; /* Background untuk thead tabel*/
+  --fines-table-header-text: #000000; /* Warna teks header tabel*/
+  --fines-table-row-text: #000000; /* Warna teks baris tabel*/
+  --fines-table-border: #ccd2dc; /* Warna border baris tabel*/
+
+  --fines-search-input-bg: #ffffff; /* Background search input*/
+  --fines-search-input-border: #a3b1c2; /* Border search input*/
+  --fines-search-input-placeholder: #6c757d; /* Placeholder text*/
+
+  --fines-dropdown-bg: #ffffff; /* Background dropdown menu*/
+  --fines-dropdown-item-text: #000000; /* Dropdown item text*/
+  --fines-dropdown-item-hover-bg: #86b6f6; /* Dropdown item hover*/
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-ui);
+  background-color: var(--main-content-bg);
+  display: flex; /* Memastikan flex untuk wrapper */
+  min-height: 100vh;
+}
+
+#wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* --- Styling Sidebar --- */
+#sidebar-wrapper {
+  min-height: 100vh;
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg-color);
+  color: var(--inactive-item-text);
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: margin 0.25s ease-out;
+  margin-left: calc(-1 * var(--sidebar-width));
+  position: fixed; /* Tetap pada posisinya */
+  z-index: 1030;
+}
+
+/* Keadaan toggle: sidebar terbuka */
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: 0;
+}
+
+/* --- Bagian Atas Sidebar (Logo & Nama Brand) --- */
+.sidebar-heading-top {
+  padding: 1rem 1.5rem; /* Padding horizontal disesuaikan untuk lebar baru */
+  font-size: 1.2rem;
+  color: var(--sidebar-brand-text-color);
+  border-bottom: 1px solid var(--sidebar-heading-border);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.sidebar-heading-top .logo-circle-placeholder {
+  width: 45px;
+  height: 45px;
+  background-color: var(--sidebar-brand-logo-bg);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 10px; /* Spasi antara logo dan teks */
+}
+
+/* --- Item Menu Sidebar --- */
+.list-group {
+  flex-grow: 1; /* Memungkinkan untuk mengambil ruang yang tersedia */
+}
+
+.list-group-item {
+  border: none;
+  /* ### PERUBAHAN 2: Mengurangi padding vertikal untuk memperkecil jarak ### */
+  padding: 0.5rem 1.5rem;
+  color: var(--inactive-item-text);
+  background-color: transparent;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  text-decoration: none; /* Menghilangkan garis bawah untuk tautan */
+}
+
+.list-group-item:hover:not(.sidebar-item-active) {
+  color: var(--inactive-item-text);
+  background-color: var(--inactive-item-hover-bg);
+}
+
+/* Styling item menu aktif */
+.list-group-item.sidebar-item-active {
+  color: var(--active-item-text);
+  background-color: var(--active-item-bg);
+  border-left: 3px solid var(--active-item-border-left); /* Mengembalikan border kiri */
+  padding-left: calc(1.5rem - 3px); /* Menyesuaikan padding setelah border */
+  border-top-right-radius: var(--active-item-border-radius);
+  border-bottom-right-radius: var(--active-item-border-radius);
+  margin-right: var(--active-item-margin-right); /* Efek terpisah dari kanan */
+  margin-left: 0; /* Menghilangkan margin-left tambahan jika ada */
+  font-weight: 500;
+}
+
+.list-group-item i {
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+
+/* --- Area Admin Sidebar (Dropdown & Info) --- */
+.sidebar-admin-area {
+  margin-top: auto; /* Mendorong ke bawah */
+  position: relative;
+  padding: 0 0.5rem;
+}
+
+/* Menu Dropdown (View Profile, Settings, Logout) */
+.sidebar-dropdown-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: var(--admin-info-bg);
+  border-radius: var(--active-item-border-radius);
+  overflow: hidden;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.2s ease-out;
+}
+
+.sidebar-dropdown-menu.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sidebar-dropdown-menu .list-group-item {
+  padding: 0.8rem 1.2rem;
+  color: var(--admin-info-text);
+  background-color: transparent;
+  border-bottom: 1px solid var(--admin-dropdown-item-border);
+}
+
+.sidebar-dropdown-menu .list-group-item:last-child {
+  border-bottom: none;
+}
+
+.sidebar-dropdown-menu .list-group-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-dropdown-menu .list-group-item a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.sidebar-dropdown-menu .list-group-item a:hover {
+  background-color: var(--admin-dropdown-item-hover-bg);
+}
+.sidebar-dropdown-menu .list-group-item i {
+  font-size: 1rem;
+}
+
+/* Info Admin Utama (area bawah yang selalu terlihat) */
+.sidebar-footer-admin {
+  position: relative;
+  z-index: 11;
+  padding: 0.75rem 1.2rem;
+  background-color: var(--admin-info-bg);
+  border-radius: var(--active-item-border-radius);
+  display: flex;
+  align-items: center;
+  color: var(--admin-info-text);
+  cursor: pointer;
+  margin-top: 0.5rem;
+  margin-right: 1rem;
+  margin-left: 1rem;
+  box-shadow: 0 2px 5px var(--shadow-color); /* Bayangan halus */
+}
+
+.sidebar-footer-admin .admin-avatar-circle {
+  width: 40px;
+  height: 40px;
+  background-color: var(--admin-avatar-bg); /* Warna abu-abu muda */
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 10px; /* Spasi */
+}
+
+.sidebar-footer-admin small {
+  color: var(--admin-info-muted-text) !important;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  display: block;
+}
+
+.sidebar-footer-admin .collapse-icon {
+  transition: transform 0.2s ease-in-out;
+  margin-left: auto; /* Mendorong ikon ke kanan */
+}
+/* Memutar ikon saat dropdown terbuka */
+.sidebar-footer-admin [aria-expanded="true"] .collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* --- Akhir CSS Sidebar === */
+
+/* --- Awal CSS Main Content (Page Content Wrapper) --- */
+#page-content-wrapper {
+  min-width: 0;
+  width: 100%;
+  background-color: var(--main-content-bg);
+  /* ### PERUBAHAN 3: Menerapkan font Poppins ### */
+  font-family: var(--font-content);
+  padding: 2.5rem; /* Menyesuaikan padding untuk seluruh area konten */
+  display: flex;
+  flex-direction: column;
+  padding-left: 0; /* Default untuk mobile */
+  transition: padding-left 0.25s ease-out;
+}
+
+/* === CSS DASHBOARD DAN KONTEN UTAMA === */
+
+/* --- Styling Bagian Dashboard --- */
+.container-fluid.py-4 {
+  padding-top: 0; /* !important dihapus karena sudah diatur oleh #page-content-wrapper */
+  padding-bottom: 0; /* !important dihapus karena sudah diatur oleh #page-content-wrapper */
+}
+
+h1 {
+  color: var(--dashboard-card-text-color);
+  margin-bottom: 0.5rem; /* Sedikit dikurangi agar lebih dekat dengan p */
+}
+
+p {
+  color: var(--dashboard-card-small-text-color);
+  margin-bottom: 2rem; /* Jarak yang cukup ke card di bawahnya */
+}
+
+/* --- Kartu Statistik --- */
+.card {
+  border-radius: 0.75rem; /* Sudut membulat */
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem var(--shadow-color); /* Bayangan halus */
+  background-color: var(--dashboard-item-bg) !important;
+  color: var(--dashboard-card-text-color) !important;
+  height: 100%;
+}
+
+.card-body {
+  padding: 1.5rem; /* Padding internal card */
+}
+
+.card .card-title {
+  color: var(--dashboard-card-title-color) !important;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card .card-text.fs-2 {
+  font-size: 2.5rem !important;
+  font-weight: bold;
+  color: var(--dashboard-card-text-color) !important;
+}
+
+.card small {
+  color: var(--dashboard-card-small-text-color) !important;
+}
+
+/* Spesifik untuk teks "requires attention" */
+.card .text-danger {
+  color: #dc3545 !important;
+}
+
+/* --- Bagian Aktivitas Terbaru & Activity Log Page --- */
+.card.recent-activities-card,
+.card.activity-log-list-card {
+  /* Diganti dengan class yang lebih spesifik */
+  background-color: var(
+    --recent-activities-bg
+  ); /* Biru muda - !important dihapus */
+  color: var(--dashboard-card-text-color); /* !important dihapus */
+  border-radius: 0.75rem; /* Keep consistent border radius */
+}
+
+/* CSS tambahan untuk aktivitas terbaru dari CSS kedua */
+.card.shadow-sm.mb-4:last-of-type {
+  background-color: #add8e6 !important;
+  max-width: auto !important;
+  margin-left: 0rem;
+  margin-right: auto;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  height: auto !important;
+}
+
+.card .card-header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+
+.card .card-header h5 {
+  color: var(--dashboard-card-text-color) !important;
+}
+
+.list-group-flush {
+  /* Selektor disederhanakan, pastikan tidak ada class .bg-transparent di HTML untuk list-group-flush */
+  background-color: transparent !important;
+}
+
+.list-group-flush.bg-transparent {
+  background-color: transparent !important;
+}
+
+.list-group-item.activity-item {
+  /* Menambahkan class .activity-item untuk spesifisitas */
+  background-color: transparent; /* !important dihapap */
+  border-color: rgba(
+    0,
+    0,
+    0,
+    0.05
+  ); /* Border pemisah halus - !important dihapus */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  font-size: 0.95rem; /* Adjusted font size for activity items */
+}
+
+.list-group-item.bg-transparent {
+  background-color: transparent !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.list-group-item.activity-item:last-child,
+.list-group-item.bg-transparent:last-child {
+  border-bottom: none !important;
+}
+
+/* Teks detail aktivitas */
+.activity-detail-text {
+  /* Class baru untuk span pertama */
+  color: var(--activity-detail-text-color); /* !important dihapus */
+  display: flex;
+  align-items: center;
+  flex-grow: 1; /* Allow text to take available space */
+}
+
+.list-group-item.bg-transparent span:first-child {
+  color: var(--activity-detail-text-color) !important;
+  display: flex;
+  align-items: center;
+}
+
+.activity-time-text {
+  /* Class baru untuk small di dalam aktivitas */
+  color: var(--activity-time-text-color); /* !important dihapus */
+  margin-left: 0.5rem;
+  font-size: 0.8em;
+  white-space: nowrap; /* Prevent time from wrapping */
+}
+
+.list-group-item.bg-transparent small {
+  color: var(--activity-time-text-color) !important;
+  margin-left: 0.5rem;
+  font-size: 0.8em;
+}
+
+/* Icon titik aktivitas */
+.activity-dot {
+  /* Class baru untuk ikon titik */
+  font-size: 0.6rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.list-group-item .bi-circle-fill {
+  font-size: 0.6rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Warna titik spesifik */
+.activity-dot.borrowed {
+  color: var(--dot-borrowed-color); /* !important dihapus */
+}
+
+.activity-dot.returned {
+  color: var(--dot-returned-color); /* !important dihapus */
+}
+
+.activity-dot.fine-issued,
+.activity-dot.fine-paid {
+  /* Added fine-paid for consistency */
+  color: var(--dot-fine-issued-color); /* !important dihapus */
+}
+.activity-dot.new-user {
+  color: var(--dot-new-user-color);
+}
+.activity-dot.new-book {
+  color: var(--dot-new-book-color);
+}
+
+.list-group-item:nth-child(1) .bi-circle-fill {
+  color: var(--dot-borrowed-color) !important;
+}
+
+.list-group-item:nth-child(2) .bi-circle-fill {
+  color: var(--dot-returned-color) !important;
+}
+
+.list-group-item:nth-child(3) .bi-circle-fill {
+  color: var(--dot-fine-issued-color) !important;
+}
+
+/* Badge Aktivitas */
+.activity-badge {
+  /* Class baru untuk badge */
+  min-width: 100px;
+  text-align: center;
+  padding: 0.4em 0.8em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: normal;
+  color: white; /* !important dihapus */
+  margin-left: 1rem; /* Space between activity text and badge */
+}
+
+.list-group-item span.badge {
+  min-width: 80px;
+  text-align: center;
+  padding: 0.35em 0.7em;
+  border-radius: 6px;
+  font-size: 0.75em;
+  font-weight: normal;
+  color: white !important;
+}
+
+/* Warna latar belakang badge spesifik */
+.activity-badge.borrowed {
+  /* Selektor yang lebih spesifik */
+  background-color: var(--badge-borrowed-bg); /* !important dihapus */
+}
+
+.activity-badge.returned {
+  /* Selektor yang lebih spesifik */
+  background-color: var(--badge-returned-bg); /* !important dihapus */
+}
+
+.activity-badge.fine-issued,
+.activity-badge.fine-paid {
+  /* Added fine-paid for consistency */
+  background-color: var(--badge-fine-issued-bg); /* !important dihapus */
+}
+.activity-badge.new-user {
+  background-color: var(--badge-new-user-bg);
+}
+.activity-badge.new-book {
+  background-color: var(--badge-new-book-bg);
+}
+
+.badge[style*="background-color: #6DC297;"] {
+  background-color: var(--badge-borrowed-bg) !important;
+}
+
+.badge[style*="background-color: #5D9CEC;"] {
+  background-color: var(--badge-returned-bg) !important;
+}
+
+.badge[style*="background-color: #EC6C6C;"] {
+  background-color: var(--badge-fine-issued-bg) !important;
+}
+
+/* Activity Log specific styles for filter buttons */
+.activity-filter-btn {
+  background-color: #b4d4ff;
+  color: var(--dashboard-card-text-color);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown-luar {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #b4d4ff;
+}
+
+.activity-filter-btn:hover {
+  background-color: #b4d4ff;
+  border-color: white;
+  color: var(--dashboard-card-text-color); /* Keep text color on hover */
+}
+
+.activity-filter-btn:focus {
+  box-shadow: 0 0 0 0.25rem rgba(130, 180, 255, 0.25); /* Bootstrap blue-like focus */
+  border-color: #86b6f6;
+  background-color: var(--button-save-bg);
+}
+
+.dropdown {
+  border: 0.12rem solid #000000;
+  border-radius: 0.5rem;
+}
+.dropdown-menu {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  border: none;
+  background-color: #b4d4ff;
+  padding: 0.5rem 0;
+}
+
+.dropdown-item {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--activity-detail-text-color);
+}
+
+.dropdown-item:hover,
+.dropdown-item:active {
+  background-color: var(
+    --button-save-bg
+  ); /* Light blue background on hover/active */
+  color: white;
+}
+
+/* === CSS ADD BOOK PAGE === */
+
+.main-content-header {
+  margin-bottom: 2rem;
+}
+
+.main-content-header .back-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #090082;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
+}
+
+.main-content-header .back-link:hover {
+  color: #135a71;
+}
+
+.main-content-header .back-link i.bi {
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.main-content-header h1 {
+  font-size: 2rem;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.add-book-form-container {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--label-color);
+  font-size: 0.95rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius);
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none; /* Menghapus styling default untuk select */
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-group input::placeholder,
+.form-group select::placeholder {
+  /* Menambahkan placeholder untuk select */
+  color: var(--placeholder-color);
+  font-size: 0.9rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--button-save-bg);
+  box-shadow: 0 0 0 2px rgba(23, 107, 135, 0.2);
+}
+
+.form-group select {
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.form-group .select-arrow {
+  position: absolute;
+  right: 1rem;
+  top: calc(50% + 10px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--placeholder-color);
+  font-size: 1.5rem;
+}
+
+/* Image Upload Area */
+.image-upload-group {
+  margin-bottom: 2rem;
+}
+
+/* Pastikan label "Gambar Buku" tetap di kiri */
+.image-upload-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--label-color);
+  font-size: 0.95rem;
+}
+
+.upload-area {
+  border: 2px dashed var(--upload-area-border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--upload-area-bg);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  height: 134px;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.upload-area:hover {
+  background-color: var(--upload-area-hover-bg);
+  border-color: var(--button-save-bg);
+}
+
+.upload-area i.bi {
+  font-size: 3rem;
+  color: var(--placeholder-color);
+  margin-bottom: 0.5rem;
+}
+
+.upload-area p {
+  color: var(--placeholder-color);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Form Actions (Buttons) */
+.form-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0ebf0;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cancel {
+  background-color: var(--button-cancel-bg);
+  color: var(--button-cancel-text);
+}
+
+.btn-cancel:hover {
+  background-color: #dde2eb; /* Sedikit lebih gelap */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-save {
+  background-color: var(--button-save-bg);
+  color: var(--button-save-text);
+}
+
+.btn-save:hover {
+  background-color: #135a71; /* Biru sedikit lebih gelap */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn i.bi {
+  font-size: 1.1rem;
+}
+
+/* === CSS ADD USER PAGE === */
+
+/* Styling Tautan Kembali */
+.back-link {
+  color: var(--button-primary-bg);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.back-link:hover {
+  color: #125a75;
+  text-decoration: none;
+}
+
+/* Judul Halaman */
+.page-title {
+  color: var(--dashboard-card-text-color);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Kontainer Form */
+.form-container {
+  background-color: var(--form-bg-color);
+  border-radius: var(--form-border-radius);
+  padding: 2.5rem;
+  box-shadow: 0 0.125rem 0.25rem var(--shadow-color);
+  border: none;
+  overflow: hidden;
+}
+
+/* Bagian Form */
+.form-section {
+  margin-bottom: 1.5rem;
+}
+
+/* Label Form */
+.form-label {
+  color: var(--dashboard-card-text-color);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 600;
+}
+
+.form-label .text-danger {
+  color: #dc3545 !important;
+}
+
+/* Kontrol Form */
+.form-control {
+  background-color: var(--input-bg-color);
+  border: 1px solid var(--card-border-color);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: var(--dashboard-card-text-color);
+  height: auto;
+  min-height: 48px;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control::placeholder {
+  color: var(--dashboard-card-small-text-color);
+  opacity: 0.8;
+}
+
+.form-control:focus {
+  background-color: #ffffff;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 0.2rem rgba(23, 107, 135, 0.15);
+  outline: none;
+}
+
+/* Styling Tombol Radio */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-check {
+  margin-bottom: 0;
+}
+
+.form-check-input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  background-color: #ffffff;
+  border: 2px solid var(--card-border-color);
+  transition: all 0.2s ease-in-out;
+}
+
+.form-check-input:checked {
+  background-color: var(--input-focus-border);
+  border-color: var(--input-focus-border);
+}
+
+.form-check-input:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 0.2rem rgba(23, 107, 135, 0.15);
+}
+
+.form-check-label {
+  color: var(--dashboard-card-text-color);
+  font-weight: 500;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+/* Kontainer Unggah Foto */
+.photo-upload-container {
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.photo-placeholder-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photo-placeholder {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2px dashed rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dashboard-card-small-text-color);
+  font-size: 2rem;
+}
+
+.no-photo-text {
+  color: var(--dashboard-card-small-text-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.upload-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-choose-file {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: var(--input-focus-border);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-choose-file:hover {
+  background-color: #ffffff;
+  border-color: var(--input-focus-border);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.upload-hint {
+  color: var(--dashboard-card-small-text-color);
+  font-size: 0.8rem;
+}
+
+/* Tombol Aksi */
+.btn-cancel,
+.btn-create {
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background-color: var(--button-secondary-bg);
+  color: white;
+}
+
+.btn-cancel:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.btn-create {
+  background-color: var(--button-primary-bg);
+  color: white;
+}
+
+.btn-create:hover {
+  background-color: #125a75;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 107, 135, 0.3);
+}
+
+/* === FINES & ANIMATION === */
+
+/* Focus dan Accessibility Improvements */
+.btn-choose-file:focus,
+.btn-cancel:focus,
+.btn-create:focus {
+  outline: 2px solid var(--input-focus-border);
+  outline-offset: 2px;
+}
+
+.form-check-input:focus {
+  outline: 2px solid var(--input-focus-border);
+  outline-offset: 2px;
+}
+
+/* Animation untuk buttons */
+@keyframes buttonPress {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.btn-cancel:active,
+.btn-create:active,
+.btn-choose-file:active {
+  animation: buttonPress 0.1s ease;
+}
+
+/* Custom styling untuk required field indicators */
+.text-danger {
+  margin-left: 2px;
+}
+
+/* Improved spacing untuk form elements */
+.mb-3 {
+  margin-bottom: 1.5rem !important;
+}
+
+/* Better visual hierarchy */
+.form-label.fw-bold {
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+}
+
+/* Style for summary cards */
+.card.fines-card-unpaid {
+  background-color: var(--fines-unpaid-bg) !important;
+  color: var(--fines-unpaid-text) !important; /* Set text color for the card */
+}
+
+.card.fines-card-unpaid .card-title,
+.card.fines-card-unpaid .card-text {
+  color: var(--fines-unpaid-text) !important;
+}
+
+.card.fines-card-paid {
+  background-color: var(--fines-paid-bg) !important;
+  color: var(--fines-paid-text) !important; /* Set text color for the card */
+}
+
+.card.fines-card-paid .card-title,
+.card.fines-card-paid .card-text {
+  color: var(--fines-paid-text) !important;
+}
+
+.card.fines-card-active-users {
+  background-color: var(--fines-active-users-bg) !important;
+  color: var(
+    --fines-active-users-text
+  ) !important; /* Set text color for the card */
+}
+
+.card.fines-card-active-users .card-title,
+.card.fines-card-active-users .card-text {
+  color: var(--fines-active-users-text) !important;
+}
+
+/* Style for the main fines table card */
+.card.fines-table-card {
+  background-color: var(--fines-table-bg) !important;
+  padding: 0; /* Remove default card padding as content has its own */
+}
+
+/* Adjust padding for the search/filter area inside the table card */
+.fines-table-card .card-body > .p-3 {
+  padding-bottom: 1rem !important;
+}
+
+/* Search input and dropdown button styling */
+.fines-table-card .input-group .form-control,
+.fines-table-card .dropdown .btn {
+  background-color: var(
+    --fines-search-input-bg
+  ) !important; /* Background for search input and dropdown button */
+  border-color: var(--fines-search-input-border) !important;
+  color: var(--fines-table-row-text); /* Ensure text color matches table rows */
+}
+
+.fines-table-card .input-group .form-control::placeholder {
+  color: var(--fines-search-input-placeholder);
+}
+
+.fines-table-card .input-group .btn-outline-secondary {
+  background-color: var(
+    --fines-search-input-bg
+  ) !important; /* Background for search icon button */
+  border-color: var(--fines-search-input-border) !important;
+  color: var(--fines-search-input-placeholder); /* Color of the search icon */
+}
+
+.fines-table-card .dropdown-menu {
+  background-color: var(--fines-dropdown-bg);
+  border-color: var(
+    --fines-search-input-border
+  ); /* Use similar border color for consistency */
+  border-radius: var(--border-radius); /* Inherit from existing style.css */
+  box-shadow: 0 4px 10px var(--shadow-color); /* Inherit from existing style.css */
+}
+.fines-table-card .dropdown-item {
+  color: var(--fines-dropdown-item-text);
+}
+.fines-table-card .dropdown-item:hover,
+.fines-table-card .dropdown-item:active {
+  background-color: var(--fines-dropdown-item-hover-bg);
+}
+
+/* Table header */
+.fines-table-card .table thead th {
+  background-color: var(
+    --fines-table-header-bg
+  ) !important; /* White header background*/
+  color: var(
+    --fines-table-header-text
+  ) !important; /* Text color for table headers*/
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--fines-table-border); /* Border below header*/
+  padding: 0.75rem 1.5rem;
+}
+
+/* Table body cells */
+.fines-table-card .table tbody td {
+  color: var(--fines-table-row-text) !important; /* Text color for table rows*/
+  vertical-align: middle;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--fines-table-border); /* Row separator*/
+}
+
+/* Table row hover effect */
+.fines-table-card .table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.03); /* Slight hover effect */
+}
+
+/* Status Badges in Table */
+.fines-table-card .badge {
+  padding: 0.4em 0.7em;
+  border-radius: 0.35rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: white;
+}
+
+.fines-table-card .fines-badge-unpaid {
+  background-color: var(--fines-badge-unpaid-bg) !important;
+}
+
+.fines-table-card .fines-badge-paid {
+  background-color: var(--fines-badge-paid-bg) !important;
+}
+
+/* Action Buttons in Table */
+.fines-table-card .btn-sm {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  border-radius: 0.3rem;
+}
+
+.fines-table-card .btn-action-mark-paid {
+  background-color: var(--fines-btn-mark-paid-bg);
+  border-color: var(--fines-btn-mark-paid-bg);
+  color: var(--fines-btn-mark-paid-text);
+}
+
+.fines-table-card .btn-action-mark-paid:hover {
+  background-color: var(--fines-btn-mark-paid-hover-bg);
+  border-color: var(--fines-btn-mark-paid-hover-bg);
+}
+
+.fines-table-card .btn-action-paid {
+  background-color: var(--fines-btn-paid-disabled-bg);
+  border-color: var(--fines-btn-paid-disabled-border);
+  color: var(--fines-btn-paid-disabled-text);
+  cursor: not-allowed;
+}
+
+.fines-table-card .btn-action-paid:hover:disabled {
+  background-color: var(--fines-btn-paid-disabled-bg);
+  border-color: var(--fines-btn-paid-disabled-border);
+  color: var(--fines-btn-paid-disabled-text);
+}
+
+/* Media Queries for responsiveness (optional but good practice) */
+@media (min-width: 768px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+  }
+  #page-content-wrapper {
+    padding-left: calc(
+      var(--sidebar-width) + 2.5rem
+    ); /* Adjust content padding for sidebar width */
+  }
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: calc(-1 * var(--sidebar-width));
+  }
+  #wrapper.toggled #page-content-wrapper {
+    padding-left: 2.5rem;
+  }
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-footer-admin {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+  .sidebar-dropdown-menu {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+}
+
+/* === RESPONSIVE DESIGN === */
+
+/* Responsive Adjustments (for larger screens) */
+@media (min-width: 992px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+    position: relative;
+    z-index: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #page-content-wrapper {
+    padding-left: var(--sidebar-width);
+    padding: 2rem;
+  }
+
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: calc(-1 * var(--sidebar-width));
+  }
+
+  #wrapper.toggled #page-content-wrapper {
+    padding-left: 0;
+  }
+}
+
+/* Adjust grid for smaller screens if needed */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  #sidebar-wrapper {
+    width: 250px;
+  }
+  #page-content-wrapper {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+
+  .form-container {
+    padding: 1.5rem;
+    margin: 0 -15px;
+    border-radius: 15px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .radio-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-cancel,
+  .btn-create {
+    width: 100%;
+  }
+
+  .photo-upload-container {
+    padding: 1rem;
+  }
+
+  .photo-placeholder {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  /* Responsive adjustments for the table */
+  .fines-table-card .table thead th {
+    font-size: 0.85rem;
+  }
+  .fines-table-card .table tbody td {
+    font-size: 0.9rem;
+  }
+  .fines-table-card .input-group > .btn,
+  .fines-table-card .input-group > .form-control,
+  .fines-table-card .dropdown .btn {
+    height: 40px; /* Make search input consistent */
+  }
+}
+
+@media (max-width: 576px) {
+  .form-container {
+    padding: 1rem;
+  }
+
+  .back-link {
+    font-size: 0.9rem;
+  }
+
+  .page-title {
+    font-size: 1.3rem;
+  }
+}

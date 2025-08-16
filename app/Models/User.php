@@ -9,27 +9,45 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'users';
+
+    /**
+     * The primary key associated with the table.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'id_user';
+
 
     /**
      * The attributes that are mass assignable.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'nis',
+        'nama',
+        'pass', // Make sure 'pass' is fillable
+        'alamat',
+        'no_telp',
         'email',
-        'password',
+        'foto',
     ];
 
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $hidden = [
-        'password',
+        'pass', // Hide the password field
         'remember_token',
     ];
 
@@ -42,7 +60,28 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'pass' => 'hashed', // Automatically hash the 'pass' field
         ];
+    }
+
+    /**
+     * Get the column name for the "remember me" token.
+     *
+     * @return string
+     */
+    public function getRememberTokenName()
+    {
+        return null; // Or 'remember_token' if you have it
+    }
+
+    /**
+     * Override the default password column name.
+     * Laravel's authentication system will now use the 'pass' column.
+     *
+     * @return string
+     */
+    public function getAuthPasswordName()
+    {
+        return 'pass';
     }
 }
